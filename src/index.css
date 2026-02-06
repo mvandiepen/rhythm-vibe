@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --timing-perfect: 20;
+    --timing-great: 50;
+    --timing-good: 100;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply bg-surface-950 text-surface-100 min-h-screen m-0;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-surface-950;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-500;
+    @apply focus:ring-primary-500;
+  }
+
+  .btn-secondary {
+    @apply btn bg-surface-700 text-surface-100 hover:bg-surface-600;
+    @apply focus:ring-surface-500;
+  }
+
+  .btn-accent {
+    @apply btn bg-accent-600 text-white hover:bg-accent-500;
+    @apply focus:ring-accent-500;
+  }
+
+  .card {
+    @apply bg-surface-900 rounded-xl border border-surface-800;
+  }
+
+  .input {
+    @apply w-full px-4 py-2 bg-surface-800 border border-surface-700 rounded-lg;
+    @apply text-surface-100 placeholder-surface-500;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+    @apply transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-surface-300 mb-1;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  }
+
+  .piano-key-white {
+    @apply bg-white hover:bg-surface-100 active:bg-surface-200;
+    @apply border border-surface-300 rounded-b-md;
+    @apply transition-colors duration-75;
+  }
+
+  .piano-key-black {
+    @apply bg-surface-900 hover:bg-surface-800 active:bg-surface-700;
+    @apply rounded-b-md z-10;
+    @apply transition-colors duration-75;
+  }
+
+  .piano-key-active-left {
+    @apply !bg-accent-500;
+  }
+
+  .piano-key-active-right {
+    @apply !bg-primary-500;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-surface-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-surface-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-surface-600;
+}
+
+/* Piano roll canvas styles */
+.piano-roll-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
